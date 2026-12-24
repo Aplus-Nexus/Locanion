@@ -397,7 +397,7 @@ private fun InfoCard(
 @Composable
 private fun CoordLine(tag: String, value: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(tag, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, maxLines = 1, softWrap = false, modifier = Modifier.width(60.dp))
+        Text(tag, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, maxLines = 1, softWrap = false, modifier = Modifier.width(64.dp))
         Text(value, style = MonoStyle)
     }
 }

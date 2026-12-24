@@ -109,6 +109,7 @@ class JoystickOverlayService : Service() {
             orientation = LinearLayout.VERTICAL
             background = rounded(0xE6202124.toInt(), dp(20).toFloat())
             setPadding(dp(10), dp(6), dp(10), dp(10))
+            minimumWidth = dp(196)
         }
 
         // Header: drag handle with live coordinates, collapse, close.
@@ -188,7 +189,7 @@ class JoystickOverlayService : Service() {
     private fun chip(text: String, onClick: () -> Unit) = TextView(this).apply {
         this.text = text; textSize = 14f; gravity = Gravity.CENTER; setTextColor(0xFFFFFFFF.toInt())
         background = rounded(0x33FFFFFF, dp(14).toFloat())
-        layoutParams = LinearLayout.LayoutParams(dp(30), dp(28)).apply { marginStart = dp(2); marginEnd = dp(2) }
+        layoutParams = LinearLayout.LayoutParams(0, dp(30), 1f).apply { marginStart = dp(2); marginEnd = dp(2) }
         setOnClickListener { performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP); onClick() }
     }
 
