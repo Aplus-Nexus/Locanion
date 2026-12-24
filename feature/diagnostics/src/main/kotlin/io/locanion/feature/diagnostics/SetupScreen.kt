@@ -57,6 +57,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.locanion.core.database.LocanionData
 import io.locanion.core.database.Settings as AppSettings
 import io.locanion.core.engine.MockPermission
+import io.locanion.core.engine.WifiGuard
 import io.locanion.core.ui.copyText
 import io.locanion.core.ui.openDeveloperSettings
 import kotlinx.coroutines.launch
@@ -111,6 +112,7 @@ fun SetupScreen(onBack: () -> Unit) {
             val scanIntent = arrayOf(Intent("android.settings.LOCATION_SCANNING_SETTINGS"), Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
             val wifi = context.globalInt("wifi_scan_always_enabled")
             add(Step("wifi_scan", "关闭 WLAN 扫描", "位置信息 → WLAN 扫描", wifi?.let { it == 0 } ?: ("wifi_scan" in manual), { context.launch(*scanIntent) }))
+            add(Step("wifi_off", "模拟时关闭 WLAN", "微信等应用会用附近 WLAN 定位，改用移动数据", !WifiGuard.isOn(context), { WifiGuard.open(context) }))
             val ble = context.globalInt("ble_scan_always_enabled")
             add(Step("ble_scan", "关闭蓝牙扫描", "位置信息 → 蓝牙扫描", ble?.let { it == 0 } ?: ("ble_scan" in manual), { context.launch(*scanIntent) }))
             val hasGms = runCatching { context.packageManager.getPackageInfo("com.google.android.gms", 0) }.isSuccess

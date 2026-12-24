@@ -67,6 +67,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import io.locanion.core.engine.WifiGuard
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.material.icons.outlined.WifiOff
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -142,6 +145,7 @@ fun MapScreen(
 
     val selection = camera.center
     val running = engine.running
+    val wifiOn by remember { WifiGuard.state(context) }.collectAsStateWithLifecycle(WifiGuard.isOn(context))
     val target = engine.target.takeIf { running }
     val altitude = altOverride ?: settings.altitude
     val accuracy = accOverride ?: settings.accuracy
@@ -233,6 +237,8 @@ fun MapScreen(
             accuracy = accuracy,
             offset = offset,
             running = running,
+            wifiOn = wifiOn,
+            onWifi = { WifiGuard.open(context) },
             mode = engine.mode,
             startedAt = engine.startedAt,
             onCopy = { context.copyText(CoordinateParser.formatDecimal(selection)) },
@@ -356,6 +362,8 @@ private fun InfoCard(
     accuracy: Float,
     offset: Double?,
     running: Boolean,
+    wifiOn: Boolean,
+    onWifi: () -> Unit,
     mode: MockMode,
     startedAt: Long,
     onCopy: () -> Unit,
@@ -365,6 +373,16 @@ private fun InfoCard(
 ) {
     Surface(modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), tonalElevation = 3.dp, shadowElevation = 8.dp) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (running && wifiOn) Surface(
+                onClick = onWifi, shape = RoundedCornerShape(12.dp),
+                color = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer,
+            ) {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Icon(Icons.Outlined.WifiOff, null, Modifier.size(20.dp))
+                    Text("WLAN 可能暴露真实位置", style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+                    Text("关闭", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                }
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     CoordLine("WGS-84", Fmt.coord(selection))

@@ -66,6 +66,7 @@ Location usually "jumps back" because the system's real location sources are sti
 
 | Item | Where |
 |---|---|
+| **Wi-Fi off while mocking** (use mobile data) | Quick settings. Locanion warns you while Wi-Fi is on |
 | Wi-Fi scanning off | Location → Location services → Wi-Fi scanning |
 | Bluetooth scanning off | Location → Location services → Bluetooth scanning |
 | Google Location Accuracy off | Location → Location services → Google Location Accuracy (only on phones with Google services) |
@@ -107,6 +108,15 @@ No. It uses the official mock-location API that every Android phone ships. It ne
 <details><summary><b>Why does my location jump back to the real one?</b></summary>
 
 Wi-Fi/BLE scanning, Google Location Accuracy or battery restrictions are letting real fixes through. Finish the in-app 防漂移设置 (anti-drift setup). The 诊断 (Diagnostics) tab shows which provider drifted.
+</details>
+
+<details><summary><b>WeChat / AMap still shows my real location.</b></summary>
+
+These apps have their own location SDK. It reads nearby Wi-Fi access points (and cell towers) and resolves them on the vendor's servers, which bypasses Android's location providers. Without root no app can intercept this. What you can do:
+1. Turn **Wi-Fi off** and use mobile data. Keep Wi-Fi scanning off.
+2. **Force-stop the app** (App info → Force stop) so it drops its cached fix, then reopen it.
+3. Grant it **precise** location ("While using the app"). With approximate location it can't use the GPS fix.
+4. A point far from your real city may still be corrected using cell towers. Mocking within your real city is more reliable.
 </details>
 
 <details><summary><b>The marker is off by a few hundred meters on a Chinese map.</b></summary>

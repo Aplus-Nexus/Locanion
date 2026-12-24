@@ -43,6 +43,7 @@ class MockLocationService : Service() {
     @Volatile private var settings = Settings()
     private var probeHeld = false
     private var stopping = false
+    @Volatile private var wifiOn = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -51,6 +52,8 @@ class MockLocationService : Service() {
         injector = TestProviderInjector(this)
         data = LocanionData.get(this)
         createChannel()
+        wifiOn = WifiGuard.isOn(this)
+        scope.launch { WifiGuard.state(this@MockLocationService).collect { wifiOn = it; updateNotification() } }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -264,6 +267,11 @@ class MockLocationService : Service() {
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
+    private fun wifiSettingsIntent(): PendingIntent = PendingIntent.getActivity(
+        this, 3, Intent(android.provider.Settings.ACTION_WIFI_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
+
     private fun buildNotification(): Notification {
         val s = MockController.state.value
         val p = s.target ?: MockController.model.position
@@ -280,6 +288,7 @@ class MockLocationService : Service() {
             }
             if (s.speed > 0) append("\n%.1f km/h  ·  %.0f°".format(Locale.US, s.speed * 3.6, s.bearing))
             if (s.mode == MockMode.ROUTE && !s.arrived) append("  ·  剩余 %s".format(formatDistance(s.routeRemaining)))
+            if (wifiOn) append("\nWLAN 已开启，微信等应用可借此获取真实位置")
         }
         return NotificationCompat.Builder(this, CHANNEL_STATUS)
             .setSmallIcon(R.drawable.ic_stat_locanion)
@@ -295,6 +304,7 @@ class MockLocationService : Service() {
             .setContentIntent(openAppIntent())
             .addAction(0, if (s.paused) "继续" else "暂停", serviceIntent(ACTION_TOGGLE_PAUSE, 1))
             .addAction(0, "停止", serviceIntent(ACTION_STOP, 2))
+            .apply { if (wifiOn) addAction(0, "关闭 WLAN", wifiSettingsIntent()) }
             .build()
     }
 
