@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Locanion: No-Root Mock Location &amp; Fake GPS for Android (Open Source)</title>
+<meta name="description" content="Locanion is a free, open-source Android app that mocks GPS location without root. You can set static points, play back routes (GPX/KML, OSRM), and steer with a floating joystick. It stays stable with the screen off, has no ads or trackers, and works on HyperOS, MIUI and stock Android.">
+<meta name="keywords" content="mock location, fake GPS, no root, android location spoofer, GPS joystick, route simulation, GPX, HyperOS, MIUI, developer testing">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0B1E33">
+<link rel="canonical" href="https://aplus-nexus.github.io/Locanion/">
+<link rel="alternate" hreflang="en" href="https://aplus-nexus.github.io/Locanion/">
+<link rel="alternate" hreflang="zh-CN" href="https://aplus-nexus.github.io/Locanion/zh/">
+<link rel="alternate" hreflang="x-default" href="https://aplus-nexus.github.io/Locanion/">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Locanion">
+<meta property="og:title" content="Locanion: No-Root Mock Location &amp; Fake GPS for Android (Open Source)">
+<meta property="og:description" content="Locanion is a free, open-source Android app that mocks GPS location without root. You can set static points, play back routes (GPX/KML, OSRM), and steer with a floating joystick. It stays stable with the screen off, has no ads or trackers, and works on HyperOS, MIUI and stock Android.">
+<meta property="og:url" content="https://aplus-nexus.github.io/Locanion/">
+<meta property="og:image" content="https://aplus-nexus.github.io/Locanion/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Locanion: No-Root Mock Location &amp; Fake GPS for Android (Open Source)">
+<meta name="twitter:description" content="Locanion is a free, open-source Android app that mocks GPS location without root. You can set static points, play back routes (GPX/KML, OSRM), and steer with a floating joystick. It stays stable with the screen off, has no ads or trackers, and works on HyperOS, MIUI and stock Android.">
+<meta name="twitter:image" content="https://aplus-nexus.github.io/Locanion/assets/og.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Locanion", "alternateName": ["Locanion 虚拟定位", "Locanion Mock Location"], "applicationCategory": "DeveloperApplication", "applicationSubCategory": "Mock location / GPS simulation", "operatingSystem": "Android 8.0+", "description": "Locanion is a free, open-source Android app that mocks GPS location without root. You can set static points, play back routes (GPX/KML, OSRM), and steer with a floating joystick. It stays stable with the screen off, has no ads or trackers, and works on HyperOS, MIUI and stock Android.", "url": "https://aplus-nexus.github.io/Locanion/", "downloadUrl": "https://github.com/Aplus-Nexus/Locanion/releases/latest", "softwareHelp": "https://github.com/Aplus-Nexus/Locanion#readme", "codeRepository": "https://github.com/Aplus-Nexus/Locanion", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "inLanguage": ["en", "zh-CN"], "image": "https://aplus-nexus.github.io/Locanion/assets/og.png", "screenshot": "https://aplus-nexus.github.io/Locanion/assets/screenshot-routes.png", "fileSize": "2MB", "featureList": ["Static location", "Routes", "Floating joystick", "Anti-drift", "Map-exact", "Private", "Favorites", "Integrations"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Locanion need root?", "acceptedAnswer": {"@type": "Answer", "text": "No. It uses the official Android mock-location API (test providers). You never need to unlock the bootloader, install Magisk or root the phone."}}, {"@type": "Question", "name": "Why does my location jump back to the real one?", "acceptedAnswer": {"@type": "Answer", "text": "Wi-Fi or Bluetooth scanning, Google Location Accuracy or battery restrictions are letting real fixes through. Finish Locanion's anti-drift setup. The Diagnostics tab shows which provider drifted."}}, {"@type": "Question", "name": "Why is the point offset on Chinese maps?", "acceptedAnswer": {"@type": "Answer", "text": "Maps in mainland China use GCJ-02. Locanion injects WGS-84 and converts offline, so a point picked on its map lines up exactly in AMap, Tencent Maps and Tianditu."}}, {"@type": "Question", "name": "Is Locanion free and safe?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is MIT-licensed open source with no ads, analytics or trackers. Release APKs are built by GitHub Actions from the public source and come with SHA-256 checksums."}}, {"@type": "Question", "name": "Which Android versions are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Android 8.0 (API 26) and newer. It is tested on a Redmi K70 running HyperOS."}}]}]</script>
+</head>
+<body>
+<header class="bar"><a class="brand" href="https://aplus-nexus.github.io/Locanion/"><img src="assets/logo.svg" alt="" width="28" height="28">Locanion</a>
+<nav><a href="zh/" hreflang="zh-CN">简体中文</a><a href="https://github.com/Aplus-Nexus/Locanion">GitHub</a></nav></header>
+<main>
+<section class="hero">
+<div><h1>Mock location for Android.<br>No root.</h1><p class="lead">Set a static point, play back a route, or steer with a floating joystick. Locanion uses the official Android Mock Location API and keeps the location stable with the screen off.</p>
+<p class="cta"><a class="btn" href="https://github.com/Aplus-Nexus/Locanion/releases/latest">Download APK</a><a class="btn ghost" href="https://github.com/Aplus-Nexus/Locanion">★ Star on GitHub</a></p></div>
+<img class="shot" src="assets/screenshot-routes.png" alt="Locanion route editor on Android" width="270" height="600" loading="eager">
+</section>
+<section><h2>Features</h2><div class="grid">
+<article><h3>Static location</h3><p>GPS, network and fused providers all report the same point, with altitude, accuracy, speed, bearing and satellites.</p></article>
+<article><h3>Routes</h3><p>Tap to add waypoints or snap to roads with OSRM. Import/export GPX & KML, set speeds, choose stop/ping-pong/loop, seek, see ETA.</p></article>
+<article><h3>Floating joystick</h3><p>Analog stick over any app, cruise lock, 5 m nudges, walk/run/bike/car presets.</p></article>
+<article><h3>Anti-drift</h3><p>Foreground service + wake lock, injection every 200–2000 ms, auto-recovery, plus a guided HyperOS/MIUI setup.</p></article>
+<article><h3>Map-exact</h3><p>Injects WGS-84 and converts WGS-84 / GCJ-02 / BD-09 offline, so the point matches Chinese maps exactly.</p></article>
+<article><h3>Private</h3><p>No ads, analytics or Google Play Services. It only goes online for map tiles and search/routing you start yourself.</p></article>
+<article><h3>Favorites</h3><p>Groups, pinning, search, JSON/CSV import & export.</p></article>
+<article><h3>Integrations</h3><p>Notification controls, Quick Settings tile, and Open-with for geo: links.</p></article>
+</div></section>
+<section><h2>Get started in 3 steps</h2><ol class="steps">
+<li>Install the APK from GitHub Releases.</li>
+<li>Go to Developer options → <b>Select mock location app</b> → Locanion, or run:<pre>adb shell appops set io.locanion android:mock_location allow</pre></li>
+<li>Open Locanion, finish 防漂移设置 (anti-drift setup), then long-press the map and tap <b>设为模拟点</b>. The UI is in Simplified Chinese for now.</li>
+</ol></section>
+<section><h2>FAQ</h2>
+<details><summary>Does Locanion need root?</summary><p>No. It uses the official Android mock-location API (test providers). You never need to unlock the bootloader, install Magisk or root the phone.</p></details>
+<details><summary>Why does my location jump back to the real one?</summary><p>Wi-Fi or Bluetooth scanning, Google Location Accuracy or battery restrictions are letting real fixes through. Finish Locanion&#x27;s anti-drift setup. The Diagnostics tab shows which provider drifted.</p></details>
+<details><summary>Why is the point offset on Chinese maps?</summary><p>Maps in mainland China use GCJ-02. Locanion injects WGS-84 and converts offline, so a point picked on its map lines up exactly in AMap, Tencent Maps and Tianditu.</p></details>
+<details><summary>Is Locanion free and safe?</summary><p>Yes. It is MIT-licensed open source with no ads, analytics or trackers. Release APKs are built by GitHub Actions from the public source and come with SHA-256 checksums.</p></details>
+<details><summary>Which Android versions are supported?</summary><p>Android 8.0 (API 26) and newer. It is tested on a Redmi K70 running HyperOS.</p></details>
+</section>
+</main>
+<footer>MIT licensed · Map data © OpenStreetMap contributors · For development, testing and privacy. Follow local laws.</footer>
+</body>
+</html>

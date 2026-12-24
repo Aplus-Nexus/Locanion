@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aplus-nexus.github.io/Locanion/sitemap.xml

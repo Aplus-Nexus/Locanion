@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://aplus-nexus.github.io/Locanion/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aplus-nexus.github.io/Locanion/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aplus-nexus.github.io/Locanion/zh/"/>
+  </url>
+  <url>
+    <loc>https://aplus-nexus.github.io/Locanion/zh/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aplus-nexus.github.io/Locanion/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://aplus-nexus.github.io/Locanion/zh/"/>
+  </url>
+</urlset>

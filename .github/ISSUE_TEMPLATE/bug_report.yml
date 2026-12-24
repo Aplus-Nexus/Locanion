@@ -1,0 +1,29 @@
+name: Bug report · 问题反馈
+description: Something doesn't work · 功能异常
+labels: [bug]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device & OS · 机型与系统
+      placeholder: Redmi K70 · HyperOS 2 · Android 15
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Locanion version · 版本
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened · 问题描述
+      description: Steps, expected and actual result · 复现步骤、预期与实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: diag
+    attributes:
+      label: Diagnostics screenshot · 诊断页截图
+      description: Required for drift issues · 漂移问题必填

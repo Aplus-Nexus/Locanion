@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Locanion：免 Root 安卓虚拟定位 / 模拟位置 / Fake GPS（开源）</title>
+<meta name="description" content="Locanion 是免费开源的 Android 虚拟定位应用，不需要 Root。支持定点模拟、路线模拟（GPX/KML、OSRM 道路吸附）和悬浮摇杆，熄屏不漂移，无广告、无追踪，适配 HyperOS、MIUI 和原生 Android。">
+<meta name="keywords" content="虚拟定位, 模拟位置, 免Root, 安卓虚拟定位, Fake GPS, 定位修改, 摇杆, 路线模拟, GPX, 红米, 小米, HyperOS, MIUI">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0B1E33">
+<link rel="canonical" href="https://aplus-nexus.github.io/Locanion/zh/">
+<link rel="alternate" hreflang="en" href="https://aplus-nexus.github.io/Locanion/">
+<link rel="alternate" hreflang="zh-CN" href="https://aplus-nexus.github.io/Locanion/zh/">
+<link rel="alternate" hreflang="x-default" href="https://aplus-nexus.github.io/Locanion/">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Locanion">
+<meta property="og:title" content="Locanion：免 Root 安卓虚拟定位 / 模拟位置 / Fake GPS（开源）">
+<meta property="og:description" content="Locanion 是免费开源的 Android 虚拟定位应用，不需要 Root。支持定点模拟、路线模拟（GPX/KML、OSRM 道路吸附）和悬浮摇杆，熄屏不漂移，无广告、无追踪，适配 HyperOS、MIUI 和原生 Android。">
+<meta property="og:url" content="https://aplus-nexus.github.io/Locanion/zh/">
+<meta property="og:image" content="https://aplus-nexus.github.io/Locanion/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Locanion：免 Root 安卓虚拟定位 / 模拟位置 / Fake GPS（开源）">
+<meta name="twitter:description" content="Locanion 是免费开源的 Android 虚拟定位应用，不需要 Root。支持定点模拟、路线模拟（GPX/KML、OSRM 道路吸附）和悬浮摇杆，熄屏不漂移，无广告、无追踪，适配 HyperOS、MIUI 和原生 Android。">
+<meta name="twitter:image" content="https://aplus-nexus.github.io/Locanion/assets/og.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Locanion", "alternateName": ["Locanion 虚拟定位", "Locanion Mock Location"], "applicationCategory": "DeveloperApplication", "applicationSubCategory": "Mock location / GPS simulation", "operatingSystem": "Android 8.0+", "description": "Locanion 是免费开源的 Android 虚拟定位应用，不需要 Root。支持定点模拟、路线模拟（GPX/KML、OSRM 道路吸附）和悬浮摇杆，熄屏不漂移，无广告、无追踪，适配 HyperOS、MIUI 和原生 Android。", "url": "https://aplus-nexus.github.io/Locanion/zh/", "downloadUrl": "https://github.com/Aplus-Nexus/Locanion/releases/latest", "softwareHelp": "https://github.com/Aplus-Nexus/Locanion#readme", "codeRepository": "https://github.com/Aplus-Nexus/Locanion", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "inLanguage": ["en", "zh-CN"], "image": "https://aplus-nexus.github.io/Locanion/assets/og.png", "screenshot": "https://aplus-nexus.github.io/Locanion/assets/screenshot-routes.png", "fileSize": "2MB", "featureList": ["定点模拟", "路线模拟", "悬浮摇杆", "防漂移", "坐标精准", "隐私干净", "收藏夹", "系统集成"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Locanion 需要 Root 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。它使用 Android 官方的模拟位置接口（测试定位源），无需解锁 Bootloader、刷 Magisk 或 Root。"}}, {"@type": "Question", "name": "虚拟定位为什么会跳回真实位置？", "acceptedAnswer": {"@type": "Answer", "text": "WLAN / 蓝牙扫描、Google 位置精确度或省电限制会放进真实定位。完成 Locanion 的防漂移设置即可，“诊断”页会显示是哪个定位源发生了漂移。"}}, {"@type": "Question", "name": "为什么在国内地图上会偏移？", "acceptedAnswer": {"@type": "Answer", "text": "国内地图使用 GCJ-02 坐标系。Locanion 注入 WGS-84 并离线换算，在其地图上选的点在高德、腾讯、天地图中完全对齐。"}}, {"@type": "Question", "name": "Locanion 免费、安全吗？", "acceptedAnswer": {"@type": "Answer", "text": "免费，MIT 协议开源，无广告、无统计、无追踪。Release 中的 APK 由 GitHub Actions 从公开源码构建，并附 SHA-256 校验值。"}}, {"@type": "Question", "name": "支持哪些安卓版本？", "acceptedAnswer": {"@type": "Answer", "text": "Android 8.0（API 26）及以上，已在红米 K70（HyperOS）上实测。"}}]}]</script>
+</head>
+<body>
+<header class="bar"><a class="brand" href="https://aplus-nexus.github.io/Locanion/zh/"><img src="../assets/logo.svg" alt="" width="28" height="28">Locanion</a>
+<nav><a href="../" hreflang="en">English</a><a href="https://github.com/Aplus-Nexus/Locanion">GitHub</a></nav></header>
+<main>
+<section class="hero">
+<div><h1>安卓虚拟定位<br>免 Root</h1><p class="lead">定点、路线、悬浮摇杆。Locanion 使用 Android 官方模拟位置接口，熄屏不漂移。</p>
+<p class="cta"><a class="btn" href="https://github.com/Aplus-Nexus/Locanion/releases/latest">下载 APK</a><a class="btn ghost" href="https://github.com/Aplus-Nexus/Locanion">★ 在 GitHub 点 Star</a></p></div>
+<img class="shot" src="../assets/screenshot-routes.png" alt="Locanion 路线编辑界面" width="270" height="600" loading="eager">
+</section>
+<section><h2>功能</h2><div class="grid">
+<article><h3>定点模拟</h3><p>GPS、网络、融合三个定位源同时注入，海拔、精度、速度、方向、卫星数字段齐全。</p></article>
+<article><h3>路线模拟</h3><p>点选途经点或用 OSRM 吸附道路；支持 GPX/KML、速度调节、停留 / 往返 / 循环、拖动进度、ETA。</p></article>
+<article><h3>悬浮摇杆</h3><p>在任意应用上方操控，带定速巡航、5 米微调和 走 / 跑 / 骑 / 车 速度档。</p></article>
+<article><h3>防漂移</h3><p>前台服务 + WakeLock，每 200–2000 ms 注入一次，自动恢复，内置 HyperOS / MIUI 设置向导。</p></article>
+<article><h3>坐标精准</h3><p>只注入 WGS-84，WGS-84 / GCJ-02 / BD-09 离线互转，在高德、腾讯、天地图上与选点一致。</p></article>
+<article><h3>隐私干净</h3><p>无广告、无统计、不依赖谷歌服务，联网只用于地图瓦片和你主动发起的搜索 / 路线规划。</p></article>
+<article><h3>收藏夹</h3><p>分组、置顶、搜索，JSON / CSV 导入导出。</p></article>
+<article><h3>系统集成</h3><p>通知栏控制、快捷设置磁贴，支持用 Locanion 打开 geo: 链接。</p></article>
+</div></section>
+<section><h2>三步上手</h2><ol class="steps">
+<li>从 GitHub Releases 下载并安装 APK。</li>
+<li>开发者选项 → <b>选择模拟位置信息应用</b> → Locanion，或执行：<pre>adb shell appops set io.locanion android:mock_location allow</pre></li>
+<li>打开 Locanion，完成防漂移设置，长按地图并点 <b>设为模拟点</b>。</li>
+</ol></section>
+<section><h2>常见问题</h2>
+<details><summary>Locanion 需要 Root 吗？</summary><p>不需要。它使用 Android 官方的模拟位置接口（测试定位源），无需解锁 Bootloader、刷 Magisk 或 Root。</p></details>
+<details><summary>虚拟定位为什么会跳回真实位置？</summary><p>WLAN / 蓝牙扫描、Google 位置精确度或省电限制会放进真实定位。完成 Locanion 的防漂移设置即可，“诊断”页会显示是哪个定位源发生了漂移。</p></details>
+<details><summary>为什么在国内地图上会偏移？</summary><p>国内地图使用 GCJ-02 坐标系。Locanion 注入 WGS-84 并离线换算，在其地图上选的点在高德、腾讯、天地图中完全对齐。</p></details>
+<details><summary>Locanion 免费、安全吗？</summary><p>免费，MIT 协议开源，无广告、无统计、无追踪。Release 中的 APK 由 GitHub Actions 从公开源码构建，并附 SHA-256 校验值。</p></details>
+<details><summary>支持哪些安卓版本？</summary><p>Android 8.0（API 26）及以上，已在红米 K70（HyperOS）上实测。</p></details>
+</section>
+</main>
+<footer>MIT 协议开源 · 地图数据 © OpenStreetMap 贡献者 · 仅用于开发、测试与隐私保护，请遵守法律法规。</footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+name: Feature request · 功能建议
+description: Suggest an idea · 提出想法
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What and why · 想要什么，为什么
+    validations:
+      required: true

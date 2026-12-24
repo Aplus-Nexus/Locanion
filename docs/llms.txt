@@ -1,0 +1,21 @@
+# Locanion
+
+> Locanion is a free, open-source (MIT) Android app for mock location / fake GPS that works without root. It uses the official Android Mock Location API (LocationManager test providers) to inject GPS, network and fused locations. You can set static points, play back routes and steer with a floating joystick. It is designed to stay stable with the screen off and has no ads, analytics or trackers.
+
+Key facts:
+- Requires no root, no bootloader unlock, no Magisk. Enable via Developer options → "Select mock location app", or `adb shell appops set io.locanion android:mock_location allow`.
+- Android 8.0+ (API 26). Tested on Redmi K70 with HyperOS. APK is about 2 MB. UI language: Simplified Chinese.
+- Static mock: GPS + network + fused providers with altitude, accuracy, speed, bearing, satellites.
+- Routes: manual waypoints or OSRM road snapping (foot/bike/car), GPX and KML import/export, speed control, stop/ping-pong/loop end behavior, seek, ETA.
+- Floating joystick overlay with cruise lock and speed presets.
+- Anti-drift: foreground service with wake lock, 200–2000 ms injection interval, automatic provider recovery, guided HyperOS/MIUI setup (disable Wi-Fi/BLE scanning, Google Location Accuracy, battery restrictions; enable autostart).
+- Coordinates: injects WGS-84; offline WGS-84 / GCJ-02 / BD-09 conversion so points align on Chinese maps (AMap, Tencent, Tianditu).
+- Favorites with JSON/CSV, Quick Settings tile, notification controls, geo: intent handling, diagnostics dashboard.
+- Network use limited to map tiles and user-initiated search/routing.
+
+## Links
+- [Source code and README](https://github.com/Aplus-Nexus/Locanion)
+- [中文说明](https://github.com/Aplus-Nexus/Locanion/blob/main/README.zh-CN.md)
+- [Download latest APK](https://github.com/Aplus-Nexus/Locanion/releases/latest)
+- [Website (English)](https://aplus-nexus.github.io/Locanion/)
+- [网站（中文）](https://aplus-nexus.github.io/Locanion/zh/)
