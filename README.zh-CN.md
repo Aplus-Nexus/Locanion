@@ -129,7 +129,7 @@ Android 会给模拟位置打上 `isMock` 标记，检查这个标记的应用�
 
 <details><summary><b>在哪些手机上测试过？</b></summary>
 
-红米 K70（HyperOS）。理论上支持 Android 8.0 及以上版本，欢迎在 Issues 里反馈其他机型的情况。
+红米 K70（HyperOS）和三星 Galaxy Z Flip 6（One UI、Android 17）。理论上支持 Android 8.0 及以上版本，欢迎在 Issues 里反馈其他机型的情况。
 </details>
 
 ## 从源码构建

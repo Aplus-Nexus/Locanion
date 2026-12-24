@@ -131,7 +131,7 @@ Android marks injected fixes with `isMock`. Apps that check this flag can see it
 
 <details><summary><b>Which phones are tested?</b></summary>
 
-Redmi K70 (HyperOS). It's designed for Android 8.0 and newer. Reports from other devices are welcome in Issues.
+Redmi K70 (HyperOS) and Galaxy Z Flip 6 (One UI, Android 17). It's designed for Android 8.0 and newer. Reports from other devices are welcome in Issues.
 </details>
 
 ## Build from source

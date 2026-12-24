@@ -4,7 +4,7 @@
 
 Key facts:
 - Requires no root, no bootloader unlock, no Magisk. Enable via Developer options → "Select mock location app", or `adb shell appops set io.locanion android:mock_location allow`.
-- Android 8.0+ (API 26). Tested on Redmi K70 with HyperOS. APK is about 2 MB. UI language: Simplified Chinese.
+- Android 8.0+ (API 26). Tested on Redmi K70 (HyperOS) and Galaxy Z Flip 6 (One UI, Android 17). APK is about 2 MB. UI language: Simplified Chinese.
 - Static mock: GPS + network + fused providers with altitude, accuracy, speed, bearing, satellites.
 - Routes: manual waypoints or OSRM road snapping (foot/bike/car), GPX and KML import/export, speed control, stop/ping-pong/loop end behavior, seek, ETA.
 - Floating joystick overlay with cruise lock and speed presets.
