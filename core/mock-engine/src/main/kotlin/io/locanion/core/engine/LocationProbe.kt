@@ -99,7 +99,9 @@ object LocationProbe {
         val dev = target?.let { Geo.distance(it, p) }
         val s = _state.value
         var anomalies = s.anomalies
-        if (engine.running && (!isMock || (dev != null && dev > threshold))) {
+        // A non-mock fix sitting on the target (cached replay of our own injection) is not a leak.
+        val leak = !isMock && (dev == null || dev > 1.0)
+        if (engine.running && (leak || (dev != null && dev > threshold))) {
             val a = Anomaly(System.currentTimeMillis(), provider, dev ?: -1.0, p, isMock)
             anomalies = (listOf(a) + anomalies).take(100)
             Log.w(TestProviderInjector.TAG, "ANOMALY provider=$provider dev=${"%.2f".format(dev ?: -1.0)}m mock=$isMock at=$p")
